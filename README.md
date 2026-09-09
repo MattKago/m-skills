@@ -15,7 +15,7 @@ project before the boundary moved into git hooks, where it has held ever since.
 
 | Path | What it is |
 |---|---|
-| `AGENTS.md` | The file every tool reads. Drop it in your repo root and fill in three blanks. |
+| `AGENTS.md` | The file every tool reads. Drop it in your repo root and fill in the placeholders. |
 | `githooks/` | `pre-commit` and `pre-push` that refuse to let anything commit to your main branch. |
 | `docs/AGENT_ROLES.md` | Who may do what. The single source of truth agents are pointed at. |
 | `docs/WHO_DOES_WHAT.md` | The same thing in plain English, for you rather than for agents. |
@@ -92,9 +92,10 @@ next PR opened. `skills/greploop/` then drives a PR to a clean review.
 Free tier at the time of writing: one active developer, unlimited repos, 50 credits a
 month. Self-hosting is Enterprise-only, not free — a thing that is easy to misread.
 
-**Without Greptile:** delete `skills/greploop/`, and in `AGENTS.md` and
-`docs/REVIEWING.md` follow the sections marked *no automated reviewer*. Nothing else
-changes. The hooks, the roles and the review order all work identically.
+**Without Greptile:** delete `skills/greploop/`. In `docs/REVIEWING.md`, step 0 says what
+to do instead, which is simply to start at step 1. Nothing else changes — the hooks, the
+roles, and every other review step work identically. Nothing in this repo depends on
+Greptile existing.
 
 Honest note on what it adds: it reads the diff. It will not know your project's
 architectural rules, cannot tell what is deployed from what is committed, and cannot see

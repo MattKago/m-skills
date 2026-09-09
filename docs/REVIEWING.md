@@ -3,7 +3,7 @@
 In this order. The ordering is the point — it catches the expensive mistakes before you
 have spent any attention on the cheap ones.
 
-## 0. If you have an automated reviewer
+## 0. If you have an automated reviewer *(skip entirely if you do not)*
 
 **With Greptile** (or similar): read its findings first, then do everything below anyway.
 It reads the diff, so it cannot know your architectural rules, cannot tell deployed from
@@ -13,7 +13,8 @@ than leaving them hanging.
 Its verdict is advisory unless you have paid for branch protection to make it a required
 check. Assume it is advisory.
 
-**Without one:** skip to step 1. Nothing else changes.
+**Without one — no automated reviewer:** skip to step 1. Nothing in this review order
+depends on having one; step 0 is the only part that mentions it.
 
 ## 1. Side effects, before you read a single line of code
 
