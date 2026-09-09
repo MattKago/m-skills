@@ -57,8 +57,20 @@ Keep the hooks LF even on Windows, or they break on any other machine:
 printf '.githooks/* text eol=lf\n' >> .gitattributes
 ```
 
-Then fill in the three blanks in `AGENTS.md`: your repo URL, your main branch name, and
-your project's check commands.
+Fill in the placeholders. They appear in `AGENTS.md`, `docs/AGENT_ROLES.md` and
+`skills/project-task/SKILL.md`, so do all three at once:
+
+```bash
+MAIN=main   # or master
+REPO=https://github.com/<you>/<repo>
+sed -i "s|<MAIN_BRANCH>|$MAIN|g; s|<REPO_URL>|$REPO|g" \
+  AGENTS.md docs/AGENT_ROLES.md .claude/skills/project-task/SKILL.md
+```
+
+Then replace `<CHECK_COMMANDS>` in `AGENTS.md` with the commands that must pass in
+your project, and add a line naming the directories your type-check and lint
+**exclude**. Agents cannot know that, and it is the most common source of a false
+"all green".
 
 ### Why `.git/hooks/` and not `core.hooksPath`
 
