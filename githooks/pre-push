@@ -1,0 +1,17 @@
+#!/bin/sh
+# Refuse any push that updates the main branch, including deletes and
+# HEAD:main. Main only moves by merging a PR.
+#
+# Activate per clone (shared by every branch and worktree):
+#   cp .githooks/pre-commit .githooks/pre-push .git/hooks/
+while read local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master|refs/heads/trunk)
+      echo "pre-push: refusing to push to '${remote_ref#refs/heads/}'." >&2
+      echo "pre-push: push your branch and open a PR instead." >&2
+      echo "pre-push: do NOT bypass this with --no-verify or --force." >&2
+      exit 1
+      ;;
+  esac
+done
+exit 0
