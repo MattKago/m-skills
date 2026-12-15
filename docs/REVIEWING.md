@@ -24,6 +24,7 @@ Did the agent do something it was told not to?
 - A deploy — check live versions against what the repo expects.
 - A secret set or changed.
 - A second PR opened for the same task.
+- An agent credited in a commit or the PR body (the CI check fails the PR if it's installed).
 
 Ten seconds, and it catches the class of mistake you cannot undo.
 

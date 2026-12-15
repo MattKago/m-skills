@@ -17,7 +17,13 @@ Never merge. Never deploy. Never apply a database migration. Never set secrets. 
 exact commands for the owner in the PR body instead.
 
 Fresh clone and the hooks are not firing?
-`cp .githooks/pre-commit .githooks/pre-push .git/hooks/`
+`cp .githooks/pre-commit .githooks/pre-push .githooks/commit-msg .git/hooks/`
+
+# No AI credit in commits or PRs
+
+No `Co-Authored-By` trailer for an agent and no "Generated with" line, in a commit message
+or a PR title or body. The person who merges owns the change. The `commit-msg` hook refuses
+these commits and a CI check fails the PR. Don't bypass either.
 
 # Who does what, and what you may not touch
 

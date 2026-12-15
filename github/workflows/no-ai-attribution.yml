@@ -1,0 +1,39 @@
+# Fails a pull request whose title, body or commits credit a coding agent:
+# a Co-Authored-By trailer naming an AI tool, or a "Generated with <tool>" line.
+# The commit-msg hook catches commits locally; this also catches PR text,
+# which no local hook can see.
+name: No AI attribution
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: PR title, body and commit messages carry no AI credit
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          ai='claude|anthropic|copilot|cursor|codex|openai|chatgpt|gemini|devin|aider|windsurf|antigravity'
+          pattern="^co-authored-by:.*($ai)|^[^a-z0-9]*generated (with|by) .*($ai)"
+          found=0
+          if printf '%s\n%s\n' "$PR_TITLE" "$PR_BODY" | tr -d '\r' | grep -inE "$pattern"; then
+            echo "::error::The PR title or body credits an AI agent. Remove those lines."
+            found=1
+          fi
+          if git log --format=%B "$BASE..$HEAD" | tr -d '\r' | grep -inE "$pattern"; then
+            echo "::error::A commit message credits an AI agent. Reword the commit."
+            found=1
+          fi
+          exit $found

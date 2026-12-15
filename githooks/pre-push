@@ -3,7 +3,7 @@
 # HEAD:main. Main only moves by merging a PR.
 #
 # Activate per clone (shared by every branch and worktree):
-#   cp .githooks/pre-commit .githooks/pre-push .git/hooks/
+#   cp .githooks/pre-commit .githooks/pre-push .githooks/commit-msg .git/hooks/
 while read local_ref local_sha remote_ref remote_sha; do
   case "$remote_ref" in
     refs/heads/main|refs/heads/master|refs/heads/trunk)

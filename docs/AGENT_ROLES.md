@@ -102,7 +102,7 @@ Fix the branch. Never use `--no-verify` or `--force`.
 Finish with `git push -u origin agent/<task-name>` and hand back the PR compare URL.
 
 Fresh clone with hooks not firing?
-`cp .githooks/pre-commit .githooks/pre-push .git/hooks/`
+`cp .githooks/pre-commit .githooks/pre-push .githooks/commit-msg .git/hooks/`
 
 ## Never do these
 
@@ -114,6 +114,8 @@ Fresh clone with hooks not firing?
 - Change a pinned dependency, framework version, or styling engine. If a pin exists,
   something expensive happened to put it there. Ask.
 - Open a second PR for the same task. Push to the branch that already has one.
+- Credit yourself. No `Co-Authored-By` trailer for an agent and no "Generated with" line,
+  in a commit or a PR. The `commit-msg` hook and the CI check refuse both.
 
 ## What counts as verification
 
