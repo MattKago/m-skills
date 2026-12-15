@@ -1,0 +1,18 @@
+#!/bin/sh
+# Refuse commit messages that credit a coding agent: a Co-Authored-By trailer
+# naming an AI tool, or a "Generated with <tool>" line. The person who merges
+# owns the change. Human co-authors are fine.
+#
+# Activate per clone (shared by every branch and worktree):
+#   cp .githooks/pre-commit .githooks/pre-push .githooks/commit-msg .git/hooks/
+ai='claude|anthropic|copilot|cursor|codex|openai|chatgpt|gemini|devin|aider|windsurf|antigravity'
+pattern="^co-authored-by:.*($ai)|^[^a-z0-9]*generated (with|by) .*($ai)"
+bad=$(grep -v '^#' "$1" | tr -d '\r' | grep -inE "$pattern")
+if [ -n "$bad" ]; then
+  echo "commit-msg: refusing a commit message that credits an AI agent:" >&2
+  echo "$bad" | sed 's/^/  /' >&2
+  echo "commit-msg: remove those lines and commit again." >&2
+  echo "commit-msg: do NOT bypass this with --no-verify." >&2
+  exit 1
+fi
+exit 0

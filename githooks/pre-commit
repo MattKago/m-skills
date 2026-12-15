@@ -3,7 +3,7 @@
 # through a branch and a PR; main only moves when a PR is merged.
 #
 # Activate per clone (shared by every branch and worktree):
-#   cp .githooks/pre-commit .githooks/pre-push .git/hooks/
+#   cp .githooks/pre-commit .githooks/pre-push .githooks/commit-msg .git/hooks/
 #
 # Do NOT use `git config core.hooksPath .githooks`. That folder does not exist
 # on branches created before it was added, so checking out main silently

@@ -53,3 +53,6 @@ In the PR body:
 - For mechanical changes, before and after **counts**, not adjectives.
 - What you could not verify, stated plainly. An unrunnable check is an acceptable answer.
 - The exact commands the owner needs to run, if any.
+
+No `Co-Authored-By` trailer for yourself and no "Generated with" line, in commits or the PR
+body. The `commit-msg` hook refuses the commit; take the line out rather than bypassing it.
