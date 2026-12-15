@@ -167,3 +167,7 @@ m-skills was made by Matthew Kago ([MattKago](https://github.com/MattKago)). If 
 (MIT) with one deliberate change: it stages explicit paths instead of `git add -A`, which
 would otherwise sweep unrelated work into a review-fix commit. Licences are kept alongside
 each skill.
+
+## Licence
+
+MIT, see `LICENSE`. Vendored skills keep their own licences.
