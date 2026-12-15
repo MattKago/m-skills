@@ -136,3 +136,7 @@ your screen. Treat it as a floor under ordinary code quality, not as a reviewer.
 (MIT) with one deliberate change: it stages explicit paths instead of `git add -A`, which
 would otherwise sweep unrelated work into a review-fix commit. Licences are kept alongside
 each skill.
+
+## Licence
+
+MIT, see `LICENSE`. Vendored skills keep their own licences.
