@@ -33,6 +33,35 @@ portable layer** — Antigravity, Cursor and Codex read it, and they do not read
 `.claude/skills/`. That is why the roles live in `docs/` with `AGENTS.md` pointing at them,
 rather than inside a skill. Learned the hard way; see `docs/LESSONS.md`.
 
+## How GitHub is used
+
+GitHub is where the boundary between agents and you lives. Every change, from any agent
+or from you, travels the same path:
+
+```
+issue or task  ->  agent/<task> branch  ->  pull request  ->  review  ->  you merge
+```
+
+| Who | What they do on GitHub | What they never do |
+|---|---|---|
+| **You** | Decide the task, read the PR, test on a real device, press merge. Hold the repo settings and secrets. | Hand merge rights to an agent. |
+| **Orchestrator** (the chat you plan in) | Writes the task brief, starts each worker on its own branch, reads the PR diff line by line, leaves review comments, says what to test. Writes docs, config and migration files on its own `agent/*` branches. | Merge, deploy or apply a migration unless you ask for that one action. Write features. |
+| **Workers** (coding agents) | Branch from `origin/<MAIN_BRANCH>`, commit, push the branch, open one PR per task, push fixes to that same PR. | Commit or push to `<MAIN_BRANCH>` (the hooks refuse it), open a second PR for the same task, merge, deploy, or credit themselves. |
+| **Greptile** (optional) | Reviews every PR automatically and posts findings. | Replace your review. |
+| **CI** | Runs `no-ai-attribution` on every PR, plus whatever checks you add. | Merge. |
+
+In practice:
+
+- **One task, one branch, one PR.** The branch is `agent/<task-name>`. Fixes after review go
+  to the same branch, so the PR history shows the whole conversation.
+- **Workers get their own worktree** (`git worktree add`), so two agents never edit the same
+  checkout. The hooks live in `.git/hooks/`, which every worktree shares.
+- **The PR body is the hand-off.** It says what changed, what was run (with output), what
+  could not be checked, and the exact commands only you should run (migrations, deploys).
+- **Merging is the only way code reaches `<MAIN_BRANCH>`.** If you want the orchestrator to
+  merge, deploy or migrate, say so for that action. Its permission doesn't carry over to the
+  next one.
+
 ## Install into a project
 
 From your project root:
@@ -129,6 +158,8 @@ architectural rules, cannot tell what is deployed from what is committed, and ca
 your screen. Treat it as a floor under ordinary code quality, not as a reviewer.
 
 ## Credits
+
+m-skills was made by Matthew Kago ([MattKago](https://github.com/MattKago)). If it helps you, a link back is appreciated.
 
 `code-structure` is original. `unslop` is vendored from
 [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) (MIT).
