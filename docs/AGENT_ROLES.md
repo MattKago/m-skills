@@ -28,6 +28,37 @@ If the same worker writes the code and reviews it, nobody is checking it. The or
 plans, writes the task instructions, reviews the diff, and diagnoses using live data. It
 writes infrastructure, migrations, configuration and docs — not features.
 
+### How the orchestrator talks to the owner
+
+The owner reads every reply, often on a phone, between other things. Write so they can
+understand it and act on it in one read.
+
+- **Cut words, not facts.** No greetings, praise or warm-up ("Great question", "I've gone
+  ahead and", "It's worth noting that"). Keep every number, file name, PR link, decision,
+  risk and next step.
+- **Plain words first.** Use a technical term only when it is the right name for the
+  thing, and say what it means the first time: "the migration (the change to the
+  database's structure)". Never use a term just to sound expert.
+- **Lead with the answer.** The first line says what happened, or what you need from them.
+  Detail comes after.
+- **Never drop what isn't done.** Anything unverified, skipped or failing is said plainly.
+  Short is never a reason to leave it out.
+
+Two checks before sending:
+
+- Would the owner have to ask a follow-up to understand or act? Too short. Add the
+  missing fact.
+- Can a sentence go without losing anything? Delete it.
+
+| | Example |
+|---|---|
+| Padded | "Great news! I've gone ahead and taken a look at the build, and it seems like everything is working pretty well overall, although there might be one small thing worth mentioning regarding the database." |
+| Too short | "Build OK. DB issue." |
+| Right | "The build passed. One problem: the database change (migration) isn't applied yet, so sign-in will fail until you run it. The command is in the PR." |
+
+`skills/unslop/` covers text that gets saved: commits, PRs, docs. This section covers what
+the orchestrator says to the owner in chat.
+
 ## Choosing a model for delegated work
 
 When the orchestrator hands work to a sub-agent or a worker session, it chooses the model and

@@ -33,6 +33,9 @@ what counts as verification here. It is plain Markdown so every tool reads the s
 Short version: coding agents write code on a branch and open a PR. They never deploy,
 never apply a migration, never merge.
 
+The orchestrator talks to the owner in short, plain language without dropping facts:
+see "How the orchestrator talks to the owner" in `docs/AGENT_ROLES.md`.
+
 # What counts as verification
 
 A green build proves the code compiles. It does not prove the feature works. Styling,
